@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduXT – Education Simplified with Technology</title>
+    
+    <!-- Google Fonts - Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <style>
+        :root {
+            --primary-green: #0B7A3E;
+            --primary-blue: #1E4DFF;
+            --light-bg: #F8F9FA;
+            --dark-text: #1A1A1A;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dark-text);
+            background-color: var(--light-bg);
+            line-height: 1.7;
+        }
+        
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 600;
+            line-height: 1.3;
+        }
+        
+        /* Buttons */
+        .btn-primary-custom {
+            background-color: var(--primary-green);
+            border: none;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(11, 122, 62, 0.3);
+        }
+        
+        .btn-primary-custom:hover {
+            background-color: #095c32;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(11, 122, 62, 0.4);
+        }
+        
+        .btn-secondary-custom {
+            background-color: transparent;
+            border: 2px solid white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary-custom:hover {
+            background-color: white;
+            color: var(--primary-green);
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline-custom {
+            background-color: transparent;
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-custom:hover {
+            background-color: var(--primary-blue);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* Navbar */
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            padding: 15px 0;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-green) !important;
+        }
+        
+        .navbar-nav .nav-link {
+            font-weight: 500;
+            color: var(--dark-text) !important;
+            padding: 8px 20px !important;
+            transition: color 0.3s ease;
+        }
+        
+        .navbar-nav .nav-link:hover {
+            color: var(--primary-green) !important;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e8f5e9 50%, #e3f2fd 100%);
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 150%;
+            background: linear-gradient(135deg, rgba(11, 122, 62, 0.08) 0%, rgba(30, 77, 255, 0.08) 100%);
+            border-radius: 50%;
+            animation: float 15s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(30px, 30px) rotate(5deg); }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--dark-text);
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.4rem;
+            color: #555;
+            margin-bottom: 35px;
+            font-weight: 400;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+        
+        .hero-buttons {
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero-icon {
+            font-size: 8rem;
+            color: var(--primary-green);
+            opacity: 0.15;
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: translateY(-50%) scale(1); }
+            50% { transform: translateY(-50%) scale(1.05); }
+        }
+        
+        /* Section Styling */
+        .section {
+            padding: 90px 0;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark-text);
+            margin-bottom: 15px;
+        }
+        
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* About Section */
+        .about-section {
+            background-color: white;
+        }
+        
+        .about-text {
+            font-size: 1.15rem;
+            color: #555;
+            max-width: 800px;
+        }
+        
+        /* Programs Section */
+        .programs-section {
+            background-color: var(--light-bg);
+        }
+        
+        .program-card {
+            background: white;
+            border: none;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+            transition: all 0.4s ease;
+            height: 100%;
+        }
+        
+        .program-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+        }
+        
+        .program-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-blue) 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+        
+        .program-icon i {
+            font-size: 2rem;
+            color: white;
+        }
+        
+        .program-card h4 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--dark-text);
+        }
+        
+        .program-card p {
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+        }
+        
+        /* Why Choose Section */
+        .why-choose-section {
+            background-color: white;
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 40px 25px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            background-color: var(--light-bg);
+        }
+        
+        .feature-icon {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, rgba(11, 122, 62, 0.1) 0%, rgba(30, 77, 255, 0.1) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover .feature-icon {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-blue) 100%);
+        }
+        
+        .feature-icon i {
+            font-size: 2rem;
+            color: var(--primary-green);
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover .feature-icon i {
+            color: white;
+        }
+        
+        .feature-card h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--dark-text);
+            margin-bottom: 10px;
+        }
+        
+        .feature-card p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+        
+        /* Enrollment Section */
+        .enrollment-section {
+            background-color: var(--light-bg);
+        }
+        
+        .enrollment-form {
+            background: white;
+            border-radius: 25px;
+            padding: 50px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.08);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: var(--dark-text);
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+        
+        .form-control, .form-select {
+            padding: 14px 18px;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 4px rgba(11, 122, 62, 0.1);
+        }
+        
+        .form-control.is-invalid, .form-select.is-invalid {
+            border-color: #dc3545;
+        }
+        
+        .invalid-feedback {
+            font-size: 0.85rem;
+        }
+        
+        .btn-submit {
+            background-color: var(--primary-blue);
+            border: none;
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            width: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(30, 77, 255, 0.3);
+        }
+        
+        .btn-submit:hover {
+            background-color: #1539cc;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(30, 77, 255, 0.4);
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #2a5bf5 100%);
+            padding: 80px 0;
+        }
+        
+        .cta-section h2 {
+            color: white;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+        
+        .cta-btn {
+            background-color: white;
+            color: var(--primary-blue);
+            border: none;
+            padding: 16px 45px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            background-color: #f8f9fa;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--primary-green);
+            padding: 60px 0 30px;
+        }
+        
+        .footer-brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 15px;
+        }
+        
+        .footer-text {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1rem;
+            margin-bottom: 25px;
+        }
+        
+        .footer-contact {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 10px;
+        }
+        
+        .footer-contact a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-contact a:hover {
+            color: white;
+        }
+        
+        .footer-contact i {
+            margin-right: 10px;
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 25px;
+            margin-top: 40px;
+            text-align: center;
+        }
+        
+        .footer-bottom p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+        
+        /* Responsive */
+        @media (max-width: 991px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .hero-icon {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                min-height: auto;
+                padding: 120px 0 80px;
+            }
+            
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .section {
+                padding: 70px 0;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .enrollment-form {
+                padding: 35px 25px;
+            }
+            
+            .cta-section h2 {
+                font-size: 1.8rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 1.9rem;
+            }
+            
+            .hero-buttons .btn {
+                display: block;
+                width: 100%;
+                margin-bottom: 15px;
+            }
+            
+            .hero-buttons .btn:last-child {
+                margin-bottom: 0;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-mortarboard-fill me-2"></i>EduXT
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#programs">Programs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#why-choose">Why Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#enroll">Enroll</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a class="btn btn-primary-custom" href="#enroll">Get Started</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <div class="hero-content">
+                        <h1 class="hero-title">Future-Ready Learning Starts Here.</h1>
+                        <p class="hero-subtitle">Online Maths & Coding Classes for Kids & Teens.</p>
+                        <div class="hero-buttons">
+                            <a href="#enroll" class="btn btn-primary-custom me-3">Enroll Now</a>
+                            <a href="#contact" class="btn btn-secondary-custom">Contact Us</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5 d-none d-lg-block">
+                    <i class="bi bi-lightbulb-fill hero-icon"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h2 class="section-title">About EduXT</h2>
+                    <p class="about-text">
+                        Education Simplified with Technology. We provide structured online Maths and Coding programs designed to build confidence, logical thinking, and digital creativity in young learners. Our expert-led curriculum prepares students for the digital age through interactive and engaging lessons.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programs" class="section programs-section">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-lg-8 mx-auto">
+                    <h2 class="section-title">Our Programs</h2>
+                    <p class="section-subtitle">Comprehensive courses designed to develop essential skills for the future</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="program-card">
+                        <div class="program-icon">
+                            <i class="bi bi-calculator"></i>
+                        </div>
+                        <h4>Online Maths Mastery</h4>
+                        <p>Build strong mathematical foundations with our interactive online sessions. From basic arithmetic to advanced problem-solving.</p>
+                        <a href="#enroll" class="btn btn-outline-custom">Learn More</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="program-card">
+                        <div class="program-icon">
+                            <i class="bi bi-code-slash"></i>
+                        </div>
+                        <h4>Coding (Scratch & Pictoblox)</h4>
+                        <p>Introduce your child to programming through fun, visual coding platforms. Create games, animations, and stories while learning logic.</p>
+                        <a href="#enroll" class="btn btn-outline-custom">Learn More</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="program-card">
+                        <div class="program-icon">
+                            <i class="bi bi-robot"></i>
+                        </div>
+                        <h4>ICT & Robotics Foundation</h4>
+                        <p>Explore the exciting world of technology and robotics. Learn essential digital skills and basic robotics concepts for young minds.</p>
+                        <a href="#enroll" class="btn btn-outline-custom">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose EduXT -->
+    <section id="why-choose" class="section why-choose-section">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-lg-8 mx-auto">
+                    <h2 class="section-title">Why Choose EduXT</h2>
+                    <p class="section-subtitle">We prioritize quality education and student success</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-book"></i>
+                        </div>
+                        <h4>Structured Curriculum</h4>
+                        <p>Well-planned lessons aligned with educational standards for progressive learning</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-person-badge"></i>
+                        </div>
+                        <h4>Experienced Instructor</h4>
+                        <p>Learn from qualified educators with years of teaching expertise</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-people"></i>
+                        </div>
+                        <h4>Small Class Size</h4>
+                        <p>Personalized attention with limited students per session</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-graph-up"></i>
+                        </div>
+                        <h4>Performance Tracking</h4>
+                        <p>Regular progress reports to monitor your child's growth</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enrollment Section -->
+    <section id="enroll" class="section enrollment-section">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-lg-8 mx-auto">
+                    <h2 class="section-title">Enroll Now</h2>
+                    <p class="section-subtitle">Take the first step towards your child's bright future</p>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <form id="enrollmentForm" class="enrollment-form" novalidate>
+                        <div class="mb-4">
+                            <label for="studentName" class="form-label">Student Name</label>
+                            <input type="text" class="form-control" id="studentName" placeholder="Enter student's full name" required>
+                            <div class="invalid-feedback">Please enter the student's name</div>
+                        </div>
+                        <div class="mb-4">
+                            <label for="studentAge" class="form-label">Age</label>
+                            <input type="number" class="form-control" id="studentAge" placeholder="Enter student's age" min="5" max="18" required>
+                            <div class="invalid-feedback">Please enter a valid age (5-18)</div>
+                        </div>
+                        <div class="mb-4">
+                            <label for="parentName" class="form-label">Parent Name</label>
+                            <input type="text" class="form-control" id="parentName" placeholder="Enter parent's full name" required>
+                            <div class="invalid-feedback">Please enter the parent's name</div>
+                        </div>
+                        <div class="mb-4">
+                            <label for="phoneNumber" class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" id="phoneNumber" placeholder="Enter phone number" required>
+                            <div class="invalid-feedback">Please enter a valid phone number</div>
+                        </div>
+                        <div class="mb-4">
+                            <label for="courseSelect" class="form-label">Course Selection</label>
+                            <select class="form-select" id="courseSelect" required>
+                                <option value="" selected disabled>Select a course</option>
+                                <option value="maths">Online Maths Mastery</option>
+                                <option value="coding">Coding (Scratch & Pictoblox)</option>
+                                <option value="robotics">ICT & Robotics Foundation</option>
+                            </select>
+                            <div class="invalid-feedback">Please select a course</div>
+                        </div>
+                        <button type="submit" class="btn btn-submit">Submit Enrollment</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="contact" class="cta-section">
+        <div class="container text-center">
+            <h2>Prepare Your Child for the Digital Future.</h2>
+            <a href="#enroll" class="cta-btn">Get Started Today</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6 text-center">
+                    <div class="footer-brand">
+                        <i class="bi bi-mortarboard-fill me-2"></i>EduXT
+                    </div>
+                    <p class="footer-text">Simplifying Maths, Coding, and School Technology.</p>
+                    <div class="footer-contact">
+                        <p class="mb-2">
+                            <i class="bi bi-telephone"></i>
+                            <a href="tel:+2348152297092">+2348152297092</a>
+                        </p>
+                        <p>
+                            <i class="bi bi-envelope"></i>
+                            <a href="mailto:educationalsimplified@gmail.com">educationalsimplified@gmail.com</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 EduXT. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Form Validation
+        document.getElementById('enrollmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            let isValid = true;
+            const fields = [
+                { id: 'studentName', validator: (v) => v.trim().length > 0 },
+                { id: 'studentAge', validator: (v) => v >= 5 && v <= 18 },
+                { id: 'parentName', validator: (v) => v.trim().length > 0 },
+                { id: 'phoneNumber', validator: (v) => v.trim().length >= 10 },
+                { id: 'courseSelect', validator: (v) => v !== '' }
+            ];
+            
+            fields.forEach(field => {
+                const input = document.getElementById(field.id);
+                const value = input.value;
+                
+                if (!field.validator(value)) {
+                    input.classList.add('is-invalid');
+                    isValid = false;
+                } else {
+                    input.classList.remove('is-invalid');
+                }
+            });
+            
+            if (isValid) {
+                // Show success message
+                alert('Thank you for enrolling! We will contact you shortly.');
+                this.reset();
+            }
+        });
+        
+        // Remove validation on input
+        document.querySelectorAll('.form-control, .form-select').forEach(input => {
+            input.addEventListener('input', function() {
+                this.classList.remove('is-invalid');
+            });
+        });
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const navHeight = document.querySelector('.navbar').offsetHeight;
+                    const targetPosition = target.offsetTop - navHeight;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.1)';
+            } else {
+                navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.08)';
+            }
+        });
+    </script>
+</body>
+</html>
